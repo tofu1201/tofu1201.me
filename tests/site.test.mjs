@@ -1,6 +1,8 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { readFile, readdir } from 'node:fs/promises';
+import postcss from 'postcss';
 import { createServer, preview } from 'vite';
 import { chromium } from 'playwright';
 import { pageIds, paths } from '../src/pages.ts';
@@ -18,6 +20,18 @@ before(async () => {
 after(async () => {
   await browser?.close();
   server?.httpServer.close();
+});
+
+test('Published CSS widths use relative units', async () => {
+  const assetDir = new URL('../dist/assets/', import.meta.url);
+  const stylesheets = (await readdir(assetDir)).filter(file => file.endsWith('.css'));
+  assert.ok(stylesheets.length);
+  for (const stylesheet of stylesheets) {
+    const css = await readFile(new URL(stylesheet, assetDir), 'utf8');
+    postcss.parse(css, { from: stylesheet }).walkDecls(/^(?:(?:min|max)-)?width$/i, declaration => {
+      assert.doesNotMatch(declaration.value, /(?:\d|\.\d)(?:px|cm|mm|q|in|pc|pt)\b/i, declaration.toString());
+    });
+  }
 });
 
 async function open(t, width, reducedMotion = 'reduce') {

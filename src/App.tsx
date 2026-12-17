@@ -48,10 +48,7 @@ export default function App({ page }: { page: Page }) {
 
   return (
     <div className="site" data-motion={moving ? 'on' : 'off'}>
-      <a className="skip" href="#main" onClick={event => {
-        event.preventDefault();
-        main.current?.focus();
-      }}>跳到主要內容</a>
+      <a className="skip" href="#main">跳到主要內容</a>
       <Navbar page={page} moving={moving} onToggle={() => toggleMotion(!moving)} />
       <main id="main" ref={main} tabIndex={-1} aria-labelledby="page-title">
         <View key={page} />

@@ -92,7 +92,7 @@ function MessageForm() {
       {fields.map(({ id, label, placeholder, limit }) => {
         const props = {
           id, name: id, required: true, readOnly: sending, maxLength: limit, placeholder,
-          'aria-invalid': !!errors[id], 'aria-describedby': errors[id] ? `${id}-error` : undefined,
+          'aria-invalid': !!errors[id], 'aria-describedby': errors[id] ? `${id}-error ${id}-hint` : `${id}-hint`,
           onChange: () => {
             if (errors[id]) setErrors({ ...errors, [id]: undefined });
             if (!sending) setStatus('idle');
@@ -100,7 +100,10 @@ function MessageForm() {
         };
         return (
           <div key={id}>
-            <label htmlFor={id}>{label} <span>必填</span></label>
+            <div className="field-label">
+              <label htmlFor={id}>{label} <span>必填</span></label>
+              <small id={`${id}-hint`}>{id === 'email' ? '請填可收信的信箱' : `最多 ${limit.toLocaleString('zh-TW')} 字`}</small>
+            </div>
             {id === 'message' ? <textarea {...props} rows={4} /> :
               <input {...props} type={id === 'email' ? 'email' : 'text'} autoComplete={id} />}
             {errors[id] && <p className="error" id={`${id}-error`}>{errors[id]}</p>}

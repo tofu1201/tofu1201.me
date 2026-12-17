@@ -27,7 +27,7 @@
 .site { min-height: 100svh; display: flex; flex-direction: column }
 .wrap { width: min(1180px, 89%); margin-inline: auto }
 main { flex: auto; outline: none }
-main:focus-visible { box-shadow: inset 0 0 0 3px #4f27c8 }
+main:target:focus-visible #page-title { outline: 4px solid #4f27c8; outline-offset: 5px }
 .skip { position: fixed; top: -10rem; left: 1rem; background: white; z-index: 50; padding: .7rem 1rem }
 .skip:focus { top: 1rem }
 :where(a, button, input, textarea, summary):focus-visible {
@@ -65,9 +65,10 @@ svg { flex-shrink: 0 }
 :where(.button, a.circle, button.circle, .contact-link):active { transform: translate(2px, 3px); box-shadow: 1px 1px var(--ink) }
 
 .topbar { container-type: inline-size; background: var(--paper); border-bottom: var(--edge); position: relative; z-index: 5 }
-.toolbar, .brand, #navigation, .foot, .social, .actions, .to-top { display: flex; align-items: center }
+.toolbar, .brand, #navigation, .foot, .social, .actions, .footer-tools { display: flex; align-items: center }
 .toolbar { min-height: 80px; gap: 1.4rem }
 .brand { gap: .5rem; font-size: 2.1rem; font-weight: 700; letter-spacing: -.025em }
+.brand:focus-visible { outline-offset: 2px }
 .brand img { transform: rotate(-5deg); transition: transform .28s var(--ease) }
 .brand:hover img { transform: rotate(12deg) scale(1.08) }
 #navigation { flex: auto; flex-wrap: wrap; justify-content: center; gap: clamp(8px, 1.3vw, 24px) }
@@ -144,9 +145,38 @@ svg { flex-shrink: 0 }
 .shortcut .circle { width: 39px; height: 39px; min-height: 0; margin-left: auto; border-width: 2.5px; box-shadow: none }
 .shortcut .circle svg { width: 21px }
 .foot { justify-content: space-between; border-top: 2px dashed #a9aeac; padding-block: 1.3rem; font-weight: 600 }
-.social a, .to-top { display: flex; gap: .4rem; align-items: center; justify-content: center; min-height: 44px; min-width: 44px }
+.social a, .footer-tools button { display: flex; gap: .4rem; align-items: center; justify-content: center; min-height: 44px; min-width: 44px }
 .social svg { width: 21px }
-.social a:hover, .to-top:hover { transform: translateY(-3px); text-decoration: underline }
+.footer-tools { gap: clamp(.75rem, 2.5vw, 2rem); flex-wrap: wrap }
+.glossary {
+  color: var(--ink);
+  background: var(--paper);
+  width: min(90%, 36rem);
+  max-height: 84dvh;
+  border: var(--edge);
+  border-radius: 24px;
+  box-shadow: var(--raise);
+  overscroll-behavior: contain;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.glossary::backdrop { background: #151e37a6 }
+body:has(.glossary[open]) { overflow: hidden }
+.glossary > div {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .7rem 5%;
+  background: var(--sun);
+  border-bottom: var(--edge);
+}
+.glossary h2 { font-size: 1.4rem; font-weight: 850 }
+.glossary button { border: 2px solid; border-radius: 50%; background: white }
+.glossary dl { padding: 0 5% 1.4rem; font-weight: 550; line-height: 1.75 }
+.glossary dt { font-weight: 850; margin-top: 1.1rem; font-size: 1.1rem }
+.social a:hover, .footer-tools button:hover { transform: translateY(-3px); text-decoration: underline }
 
 @media (max-width: 1150px) {
   .toolbar { gap: .9rem }

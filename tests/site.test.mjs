@@ -41,8 +41,25 @@ test('Development HTML styles the first render before JavaScript runs', async t 
   }
 });
 
+async function checkAccessibility(page, state) {
+  const violations = await page.evaluate(async () => {
+    const result = await window.axe.run({
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'wcag2aaa'] },
+    });
+    return result.violations.map(v => [v.id, v.nodes.map(n => [n.target, n.failureSummary])]);
+  });
+  assert.deepEqual(violations, [], state);
+  const small = await page.locator('a:visible, button:visible, input:visible, textarea:visible, summary:visible').evaluateAll(
+    controls => controls.flatMap(control => {
+      const { width, height } = control.getBoundingClientRect();
+      return width < 44 || height < 44 ? [{ control: control.outerHTML.slice(0, 100), width, height }] : [];
+    })
+  );
+  assert.deepEqual(small, [], state);
+}
+
 for (const width of [320, 1280]) {
-  test(`WCAG A/AA and reflow at ${width}px`, async t => {
+  test(`Automated WCAG checks, 44px targets and reflow at ${width}px`, async t => {
     const page = await open(t, width);
     for (const id of pageIds) {
       await page.goto(new URL(paths[id], url).href);
@@ -52,19 +69,46 @@ for (const width of [320, 1280]) {
       if (id === 'journey') await page.locator('summary').first().press('Enter');
       if (id === 'contact') await page.getByRole('button', { name: '送出留言' }).click();
       await page.evaluate(() => document.fonts.ready);
-      const violations = await page.evaluate(async () => {
-        const result = await window.axe.run({
-          runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
-        });
-        return result.violations.map(v => [v.id, v.nodes.map(n => [n.target, n.failureSummary])]);
-      });
-      assert.deepEqual(violations, [], id);
+      await checkAccessibility(page, id);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, id);
       assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
       assert.equal(await page.evaluate(() => document.getAnimations().length), 0, id);
     }
   });
 }
+
+test('Glossary opens with the keyboard and returns focus on Escape', async t => {
+  const page = await open(t, 320);
+  await page.goto(url);
+  await page.addScriptTag({ path: axePath });
+  const trigger = page.getByRole('button', { name: '名詞說明', exact: true });
+  await trigger.press('Enter');
+  const dialog = page.getByRole('dialog', { name: '名詞說明' });
+  await dialog.waitFor();
+  assert.ok(await dialog.getByRole('button').evaluate(el => el.matches(':focus-visible')));
+  assert.ok((await dialog.innerText()).includes('兒童及少年福利促進委員會'));
+  await checkAccessibility(page, 'glossary');
+  await page.keyboard.press('Escape');
+  assert.ok(await trigger.evaluate(el => el.matches(':focus')));
+});
+
+test('Email example has enhanced text contrast and accessible instructions', async t => {
+  const page = await open(t, 390);
+  await page.goto(url + 'contact/');
+  const field = page.getByLabel('電子郵件');
+  const ratio = await field.evaluate(el => {
+    const luminance = color => color.match(/\d+/g).map(c => Number(c) / 255)
+      .map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
+      .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+    const example = getComputedStyle(el, '::placeholder');
+    const background = getComputedStyle(el).backgroundColor;
+    return (luminance(background) + 0.05) / (luminance(example.color) + 0.05);
+  });
+  assert.ok(ratio >= 7, `Placeholder contrast ${ratio}:1`);
+  assert.equal(await field.getAttribute('aria-describedby'), 'email-hint');
+  await page.getByRole('button', { name: '送出留言' }).click();
+  assert.equal(await field.getAttribute('aria-describedby'), 'email-error email-hint');
+});
 
 test('Skip link, menu, keyboard navigation, history and motion preference', async t => {
   const page = await open(t, 390, 'no-preference');

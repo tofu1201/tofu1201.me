@@ -60,7 +60,7 @@
 .proposal, .post { padding: 1.8rem; margin: 0 auto 2rem; max-width: 800px }
 .proposal h2, .post strong { margin-block: .6rem 1rem; display: block }
 .reply { margin-block: 1.3rem; padding: 1rem; background: #e8f9f3; border-radius: 14px }
-.proposal p, .post p { white-space: pre-line }
+.proposal p, .post p { white-space: pre-line; max-width: 40em }
 
 .filters, .tags, .links, .metrics, .window-bar, .project-tools {
   display: flex;
@@ -156,7 +156,9 @@ details[open] > div { border-top: 2px dashed #a9aeac; padding-top: 1.15rem; marg
 .contact-info [role="status"] { font-size: 1rem }
 .message-form { padding: clamp(1.2rem, 3vw, 2.2rem); position: relative }
 .message-form > div { margin: 1.1rem 0 1.35rem }
-.message-form label { display: block; margin-bottom: .4rem; font-size: 1.07rem; font-weight: 800 }
+.message-form label { display: block; font-size: 1.07rem; font-weight: 800 }
+.field-label { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 .6rem; margin-bottom: .4rem }
+.field-label small { font-size: .9rem; color: #42536a; font-weight: 600 }
 .message-form label span { font-size: .85rem; color: #80401f; margin-left: .25rem }
 input, textarea {
   width: 100%;
@@ -166,8 +168,9 @@ input, textarea {
   background: #fffdf5;
   font-size: 1.06rem;
 }
-input::placeholder { color: #596478 }
+input::placeholder { color: #465269; opacity: 1 }
 textarea { display: block; resize: vertical }
+.error a { display: inline-flex; align-items: center; min-height: 44px }
 .error { color: #9d2121; font-weight: 650 }
 .error:not(:empty), .message-form [role="status"]:not(:empty) { margin-top: .75rem }
 [aria-invalid="true"] { border-color: #9d2121 }

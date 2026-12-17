@@ -1,0 +1,118 @@
+[data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+[data-motion="off"] :is(a, button):hover, [data-motion="off"] .shortcut:hover .sticker,
+[data-motion="off"] .brand:hover img { transform: none }
+[data-motion="off"] :is(a, button):hover svg { translate: none }
+
+@keyframes rise {
+  from { translate: 0 15px }
+  to { translate: 0 0 }
+}
+@keyframes stamp {
+  from { scale: .85; rotate: -4deg }
+  65% { scale: 1.045; rotate: 1.5deg }
+}
+@keyframes arrive {
+  from { translate: -10% 12%; rotate: 6deg; opacity: 0 }
+  60% { translate: 1% -2%; opacity: 1 }
+}
+@keyframes glide {
+  0%, 100% { transform: translate(0, 1px) rotate(0deg) }
+  44% { transform: translate(4px, -12px) rotate(1deg) }
+  75% { transform: translate(-3px, -5px) rotate(-.6deg) }
+}
+@keyframes blink {
+  0%, 34%, 38%, 89%, 93%, 100% { scale: 1 1 }
+  36%, 91% { scale: 1 .08 }
+}
+@keyframes wave {
+  0%, 5%, 42%, 100% { rotate: 0deg }
+  13%, 29% { rotate: -12deg }
+  21%, 37% { rotate: 7deg }
+}
+@keyframes breeze { to { rotate: -7deg } }
+@keyframes rush {
+  from { translate: 12px -4px; opacity: 0 }
+  26%, 64% { opacity: 1 }
+  to { translate: -28px 9px; opacity: 0 }
+}
+@keyframes twinkle { 50% { scale: .72; rotate: 12deg } }
+@keyframes drift { to { translate: -32px 4px } }
+@keyframes bob { to { translate: 0 -6px; rotate: -3deg } }
+
+.greeting, .actions, .roles { animation: rise .45s ease-out backwards }
+.roles { animation-delay: .13s }
+.actions { animation-delay: .19s }
+.lettering { animation: stamp .55s .05s ease-out backwards }
+.flight { animation: arrive .75s cubic-bezier(.18,.7,.24,1) backwards }
+.pilot { transform-origin: 50% 55%; animation: glide 4s ease-in-out infinite }
+.eyes, .glint, .pin, .brackets, .shout, .pencil, .clip, .letter, .code-balloon {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.eyes { animation: blink 5.3s linear infinite }
+.wave { transform-origin: 453px 260px; animation: wave 4.8s .65s ease-in-out infinite }
+.sprout { transform-origin: 313px 128px; animation: breeze 1.25s ease-in-out infinite alternate }
+.scarf { transform-origin: 217px 283px; animation: breeze .65s ease-in-out infinite alternate }
+.boot { transform-origin: 330px 319px; animation: breeze 1.9s ease-in-out infinite alternate }
+.trail { animation: rush 1.2s ease-in-out infinite }
+.trail.short { animation-delay: -.6s }
+.code-balloon { animation: stamp .58s .46s backwards, bob 2.5s 1s ease-in-out infinite alternate }
+.glint { animation: twinkle 2.6s ease-in-out infinite }
+.glint.late { animation-delay: -1.3s }
+.cloud { animation: drift 12s ease-in-out infinite alternate }
+.cloud.high { animation-duration: 9s; animation-delay: -2s }
+.cloud.west { animation-direction: alternate-reverse; animation-duration: 16s }
+
+@keyframes land {
+  0%, 40%, 100% { translate: 0 0 }
+  15% { translate: 0 -8px }
+  29% { translate: 0 1px }
+}
+@keyframes call {
+  0%, 45%, 100% { opacity: 1; scale: 1 }
+  17%, 32% { opacity: .36; scale: .72 }
+  25% { opacity: 1; scale: 1.15 }
+}
+@keyframes code {
+  0%, 40%, 100% { scale: 1 }
+  20% { scale: .8 1 }
+}
+@keyframes write {
+  0%, 60%, 100% { translate: 0 0 }
+  12%, 36% { translate: 4px -5px }
+  24%, 48% { translate: 7px 0 }
+}
+@keyframes post { 50% { translate: 0 12px } }
+@keyframes flip-in {
+  from { transform: scale(.97) rotateX(-15deg) translateY(12px) }
+}
+@keyframes trace { from { scale: 1 0 } }
+@keyframes spin { to { rotate: 360deg } }
+
+.pin, .clip { animation: land 3.4s .6s ease-in-out infinite }
+.shout { animation: call 3.4s .9s ease-in-out infinite }
+.brackets { animation: code 3.4s 1.2s ease-in-out infinite }
+.pencil { animation: write 2.4s ease-in-out infinite }
+.letter { animation: post 3s ease-in-out infinite }
+.shortcut, .profile-card, .timeline > li, .project-card { animation: rise .48s ease-out backwards }
+:is(.shortcut, .profile-card, .timeline > li, .project-card):nth-child(2) { animation-delay: .09s }
+:is(.shortcut, .profile-card, .timeline > li, .project-card):nth-child(3) { animation-delay: .18s }
+.timeline > li:nth-child(4) { animation-delay: .27s }
+.page-heading .sticker { animation: stamp .55s ease-out }
+.page-heading h1, .contact-info, .empty, details[open] > div { animation: rise .35s ease-out }
+.timeline::before { transform-origin: top; animation: trace .8s ease-out }
+.syncing { animation: spin 1.2s linear infinite }
+.message-form, .proposal, .post, #navigation[data-open="true"] { animation: flip-in .38s ease-out }
+
+@supports (animation-timeline: view()) {
+  .project-card, .timeline > li, .profile-card {
+    animation-name: rise;
+    animation-duration: auto;
+    animation-delay: 0s !important;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}

@@ -1,128 +1,263 @@
+@import '@fontsource-variable/fredoka/index.css';
+@import './motion.css';
 @tailwind base;
-@tailwind components;
 @tailwind utilities;
 
-@layer base {
-  body {
-    background-color: #2C2824;
-    color: #23201D;
-    background-image: 
-      radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 20px 20px;
-    font-family: 'Josefin Sans', sans-serif;
-  }
-  
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Marcellus', serif;
-    letter-spacing: 0.05em;
-    color: #23201D;
-  }
+@font-face {
+  font-family: 'Chiron';
+  src: url('/fonts/chiron-tc.woff2') format('woff2');
+  font-weight: 500 900;
+  font-display: swap;
 }
 
-/* Realistic 3D Page Flip Animation */
-@keyframes pageTurnBook {
-  0% {
-    opacity: 0;
-    transform: perspective(1600px) rotateY(-18deg) scale(0.96) translateX(-25px);
-    transform-origin: left center;
-    box-shadow: -15px 0 25px rgba(0, 0, 0, 0.25);
-  }
-  60% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 1;
-    transform: perspective(1600px) rotateY(0deg) scale(1) translateX(0);
-    transform-origin: left center;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-  }
+:root {
+  --ink: #202c43;
+  --paper: #fffbef;
+  --sun: #ffda52;
+  --edge: 3px solid var(--ink);
+  --raise: 3px 4px 0 var(--ink);
+  --ease: cubic-bezier(.23,.86,.38,1.25);
+  font-family: 'Fredoka Variable', Chiron, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-weight: 550;
+  line-height: 1.65;
 }
-
-.page-turn-animation {
-  animation: pageTurnBook 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+::selection { color: white; background: #224d91 }
+.site { min-height: 100svh; display: flex; flex-direction: column }
+.wrap { width: min(1180px, 89%); margin-inline: auto }
+main { flex: auto; outline: none }
+main:focus-visible { box-shadow: inset 0 0 0 3px #4f27c8 }
+.skip { position: fixed; top: -10rem; left: 1rem; background: white; z-index: 50; padding: .7rem 1rem }
+.skip:focus { top: 1rem }
+:where(a, button, input, textarea, summary):focus-visible {
+  outline: 4px solid #4f27c8;
+  outline-offset: 5px;
 }
-
-/* Washi Tape Strip for Sticky Notes */
-.real-tape {
-  position: relative;
+:where(a, button, input, textarea, summary) { scroll-margin-block: 1.2rem }
+button, a, summary { touch-action: manipulation }
+a, button, .circle { transition: transform .22s var(--ease), background .18s, box-shadow .2s }
+svg { flex-shrink: 0 }
+.button, .circle, .contact-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
+  border: var(--edge);
+  box-shadow: var(--raise);
+  background: var(--sun);
+  border-radius: 99px;
+  font-weight: 850;
+  font-size: 1.15rem;
+  min-height: 54px;
+  padding: .55rem 1.55rem;
 }
-
-.real-tape::before {
-  content: '';
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-1deg);
-  width: 90px;
-  height: 22px;
-  background: rgba(255, 255, 255, 0.7);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-  border-left: 2px dashed rgba(180, 170, 150, 0.5);
-  border-right: 2px dashed rgba(180, 170, 150, 0.5);
-  pointer-events: none;
-  z-index: 20;
+.circle {
+  background: #fffefa;
+  height: 54px;
+  width: 54px;
+  padding: 0;
+  flex: none;
 }
+.button svg, .shortcut .circle svg { transition: translate .22s var(--ease) }
+.button:hover svg, .shortcut:hover .circle svg { translate: 3px 0 }
+:where(.button, a.circle, button.circle, .contact-link):hover { transform: translateY(-3px); box-shadow: 3px 6px var(--ink) }
+:where(.button, a.circle, button.circle, .contact-link):active { transform: translate(2px, 3px); box-shadow: 1px 1px var(--ink) }
 
-/* Physical Notebook Page Container */
-.notebook-page-container {
-  background-color: #FAF7F0;
-  background-image: linear-gradient(#FAF7F0 95%, #E6E1D5 95%);
-  background-size: 100% 28px;
-  border-radius: 4px;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(0, 0, 0, 0.1);
-  border: 1px solid #D8D2C4;
-  position: relative;
-}
-
-/* Notebook Binder Left Rings */
-.spiral-binder {
-  position: absolute;
-  left: -18px;
-  top: 40px;
-  bottom: 40px;
+.topbar { container-type: inline-size; background: var(--paper); border-bottom: var(--edge); position: relative; z-index: 5 }
+.toolbar, .brand, #navigation, .foot, .social, .actions, .to-top { display: flex; align-items: center }
+.toolbar { min-height: 80px; gap: 1.4rem }
+.brand { gap: .5rem; font-size: 2.1rem; font-weight: 700; letter-spacing: -.025em }
+.brand img { transform: rotate(-5deg); transition: transform .28s var(--ease) }
+.brand:hover img { transform: rotate(12deg) scale(1.08) }
+#navigation { flex: auto; flex-wrap: wrap; justify-content: center; gap: clamp(8px, 1.3vw, 24px) }
+#navigation a {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  z-index: 30;
-  pointer-events: none;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  white-space: nowrap;
+  font-weight: 850;
+  font-size: 1.04rem;
+  min-height: 44px;
+  padding: .3rem .56rem;
+  border: 2.5px solid transparent;
+  border-radius: 30px;
+}
+#navigation a:first-child { margin-left: auto; padding-inline: 1.15rem }
+#navigation a:hover { background: #ffedb6 }
+#navigation .contact-link { margin-left: auto; padding-inline: 1.2rem; border-color: var(--ink); box-shadow: 2px 3px var(--ink) }
+#navigation a[aria-current] { background: var(--sun); border-color: var(--ink); box-shadow: 2px 2px var(--ink) }
+#navigation .contact-link[aria-current] { color: white; background: var(--ink) }
+.motion, .menu-toggle { width: 44px; height: 44px; min-height: 44px; box-shadow: 2px 2px var(--ink); border-width: 2.5px }
+.menu-toggle { display: none }
+
+.sky { position: relative; isolation: isolate; background: linear-gradient(#8dd8ff, #cdf1ff 80%); overflow: hidden }
+.scenery { position: absolute; inset: 0; z-index: -1 }
+.hills { position: absolute; width: 100%; height: clamp(170px, 17vw, 320px); bottom: -1px }
+.cloud { position: absolute; width: clamp(100px, 13%, 260px) }
+.west { left: -4%; top: 22% }
+.high { width: clamp(80px, 9%, 170px); top: 8%; left: 39% }
+.east { top: 31%; right: -3% }
+.hero {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  align-items: center;
+  min-height: clamp(550px, 44vw, 650px);
+  padding: 1.5rem 0 4.5rem;
+}
+.intro { padding-left: 5%; z-index: 1; min-width: 0; max-width: 100% }
+.greeting { display: inline-flex; align-items: flex-start; font-size: clamp(2.5rem, 4.1vw, 3.75rem); line-height: 1.2; font-weight: 900; letter-spacing: .025em }
+.greeting svg { width: .92em; margin: -.15em 0 0 .14em }
+.lettering { width: 86%; margin: .25rem 0 0 -2%; transform: rotate(-3deg); overflow: visible }
+.roles { display: flex; align-items: center; flex-wrap: wrap; margin: 1.45rem 0 1.8rem; font-size: clamp(1rem, 1.52vw, 1.32rem); font-weight: 800; gap: .55em }
+.roles span { display: flex; align-items: center; gap: .55em }
+.roles span:not(:last-child)::after { content: ''; width: .28em; height: .28em; border-radius: 50%; background: currentColor }
+.actions { gap: 1.05rem; flex-wrap: wrap }
+.actions .button { min-width: 160px; font-size: 1.22rem; white-space: nowrap }
+.flight { width: 98%; margin-left: auto; overflow: visible }
+.shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.2vw, 32px); padding-block: 1rem 3.75rem }
+.journey { --tint: #ffe78d }
+.proposals { --tint: #ffbcb0 }
+.projects { --tint: #a2edcf }
+.identities { --tint: #b9e6ff }
+.blog { --tint: #ddccff }
+.contact { --tint: #ffdb9b }
+.shortcut {
+  background: var(--tint);
+  display: flex;
+  align-items: center;
+  gap: 5%;
+  border: var(--edge);
+  border-radius: 26px;
+  box-shadow: 4px 5px 0 var(--ink);
+  padding: clamp(18px, 2.1vw, 32px) 5.8%;
+  font-size: clamp(.9rem, 1.12vw, 1rem);
+  font-weight: 650;
+  line-height: 1.5;
+}
+.shortcut:hover { transform: translateY(-6px); box-shadow: 4px 10px var(--ink) }
+.shortcut:active { transform: translateY(2px); box-shadow: 2px 3px var(--ink) }
+.shortcut strong { display: block; font-size: clamp(1.35rem, 1.95vw, 1.75rem); font-weight: 900; letter-spacing: .035em; margin-bottom: .2rem }
+.shortcut .sticker { width: 30%; overflow: visible; transition: transform .3s var(--ease) }
+.shortcut:hover .sticker { transform: rotate(-8deg) scale(1.1) }
+.shortcut .circle { width: 39px; height: 39px; min-height: 0; margin-left: auto; border-width: 2.5px; box-shadow: none }
+.shortcut .circle svg { width: 21px }
+.foot { justify-content: space-between; border-top: 2px dashed #a9aeac; padding-block: 1.3rem; font-weight: 600 }
+.social a, .to-top { display: flex; gap: .4rem; align-items: center; justify-content: center; min-height: 44px; min-width: 44px }
+.social svg { width: 21px }
+.social a:hover, .to-top:hover { transform: translateY(-3px); text-decoration: underline }
+
+@media (max-width: 1150px) {
+  .toolbar { gap: .9rem }
+  #navigation { gap: .3rem }
+  #navigation a { font-size: 1rem; padding-inline: .4rem }
+  .intro { padding-left: 0 }
+  .hero { min-height: 515px }
+  .shortcut { gap: 4%; padding-inline: 4.8% }
+  .shortcut .circle { height: 34px; width: 34px }
+}
+@container (max-width: 64rem) {
+  .toolbar { min-height: 70px }
+  .brand { margin-right: auto }
+  .menu-toggle { display: flex; background: var(--sun) }
+  #navigation {
+    position: absolute;
+    inset: 100% 0 auto;
+    background: var(--paper);
+    padding: 1rem 5% 1.5rem;
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    border-block: var(--edge);
+    display: none;
+    flex-flow: column nowrap;
+    justify-content: flex-start;
+  }
+  #navigation[data-open="true"] { display: flex }
+  #navigation a { width: min(100%, 420px); white-space: normal }
+  #navigation a:first-child, #navigation .contact-link { margin-left: 0 }
+}
+@media (max-width: 64rem) {
+  .roles { font-size: 1rem; gap: .3em }
+  .roles span { gap: .3em }
+  .hero { grid-template-columns: 49% 51%; min-height: 460px }
+  .shortcuts { gap: 1.1rem }
+  .shortcut { font-size: .85rem; border-radius: 22px }
+  .shortcut .circle { width: 29px; height: 29px; border-width: 2px }
+  .shortcut .circle svg { width: 17px }
+}
+@media (max-width: 52rem) {
+  .hero { display: flex; flex-direction: column; padding-block: 2.3rem 3.1rem }
+  .intro { text-align: center }
+  .greeting { font-size: clamp(2rem, 7vw, 2.7rem) }
+  .lettering { width: min(75vw, 345px); margin: .25rem auto 0 }
+  .roles, .actions { justify-content: center }
+  .roles { margin: .9rem auto 1.15rem; font-size: clamp(.87rem, 4vw, 1.15rem) }
+  .flight { width: min(88vw, 445px); margin: .9rem auto 0 }
+  .west { left: -7%; top: 12% }
+  .high { left: 80%; top: 3% }
+  .east { right: -7%; top: 48% }
+  .hills { height: 140px }
+  .shortcuts { grid-template-columns: minmax(0, 1fr); width: min(89%, 550px); gap: 1.4rem; padding-block: 1rem 2.5rem }
+  .shortcut { gap: 1rem; padding: 1rem 6%; font-size: 1rem }
+  .shortcut .sticker { width: 24%; max-width: 95px }
+  .shortcut strong { font-size: 1.5rem }
+  .shortcut .circle { height: 38px; width: 38px }
+  .shortcut .circle svg { width: 22px }
+}
+@media (max-width: 36rem) {
+  .toolbar { min-height: 64px; gap: .75rem }
+  .brand { font-size: 1.75rem; gap: .3rem }
+  .brand img { width: 42px }
+  .actions { gap: .85rem }
+  .actions .button { min-width: auto; padding-inline: min(1.3rem, 7vw); font-size: 1.07rem; min-height: 48px }
+  .actions .circle { min-height: 48px; width: 48px; height: 48px }
+  .roles { gap: .32em }
+  .hills { height: 108px; width: 130%; left: -15% }
+  .foot { font-size: .9rem; flex-wrap: wrap }
+  .social { display: none }
+}
+@media (min-width: 64.01rem) and (max-height: 930px) {
+  .hero { min-height: clamp(490px, 67vh, min(44vw, 650px)); padding-block: 1rem 3.8rem }
+  .flight { max-width: clamp(515px, 72vh, 625px); margin-inline: auto }
+  .hills { height: min(17vw, 26vh) }
+  .shortcut { padding-block: clamp(1rem, calc(6vh - 1.6rem), 1.9rem) }
+}
+@media (min-width: 64.01rem) and (max-height: 810px) {
+  .toolbar { min-height: 73px }
+  .lettering { width: 80% }
+  .roles { margin-block: 1.25rem 1.5rem }
+  .hero { padding-block: .75rem 3.5rem }
+  .shortcuts { padding-top: .7rem }
 }
 
-.binder-ring {
-  width: 32px;
-  height: 12px;
-  background: linear-gradient(180deg, #D4D0C5 0%, #8C877D 50%, #4A463F 100%);
-  border-radius: 6px;
-  box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.4);
+.hero, .shortcuts { container-type: inline-size }
+@container (max-width: 14rem) {
+  .greeting { font-size: 1.45rem }
+  .actions .button { flex-basis: 100% }
+  .shortcut { flex-wrap: wrap; justify-content: center; gap: .3rem .55rem }
+  .shortcut > span:not(.circle) { order: 1; width: 100%; text-align: center; font-size: .85rem }
+  .shortcut .circle { margin: 0 }
+}
+@media (forced-colors: active) {
+  .lettering { forced-color-adjust: none }
+  #navigation a[aria-current] { text-decoration: underline }
+  :focus-visible { outline-color: Highlight }
 }
 
-/* Sticky Note Styling */
-.sticky-note {
-  border-radius: 2px;
-  box-shadow: 3px 6px 14px rgba(44, 40, 36, 0.12);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .4em;
+  margin-top: 1rem;
+  font-size: clamp(1.1rem, 1.7vw, 1.5rem);
+  line-height: 1.4;
+  font-weight: 850;
 }
-
-.sticky-note:hover {
-  transform: translateY(-4px) rotate(0.5deg);
-  box-shadow: 6px 14px 24px rgba(44, 40, 36, 0.18);
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #FAF7F0;
-  border-left: 1px solid #D8D2C4;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #8C877D;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #4A463F;
+.byline span { font-size: .9em; font-weight: 600 }
+.byline span + span::before { content: '/'; padding-right: .45em; font-weight: 500 }
+.intro .roles { margin-top: .4rem }
+@media (max-width: 52rem) {
+  .byline { justify-content: center; margin-top: .8rem }
 }

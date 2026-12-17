@@ -1,150 +1,102 @@
-import { Milestone, BlogPost, ProjectItem, ProposalItem } from '../types';
+import type { Milestone, BlogPost, ProjectItem, ProposalItem } from '../types';
 
 export const PROFILE_INFO = {
-  name: "Tofu",
-  domain: "tofu1201.me",
-  email: "tofu@tofu1201.tw",
-  github: "https://github.com/tofu1201",
-  instagram: "https://instagram.com/tofu1201_tw",
-  repoUrl: "https://github.com/tofu1201/tofu1201.me",
-  location: "新竹縣, 台灣",
-  tagline: "在會考學業、程式碼與兒少權益倡議之間，劃出屬於國中世代的痕跡。",
-  bio: "我是 Tofu，一名國中學生（116會考生）、新竹縣兒少代表（115/08/10 正式上任）以及程式設計者。我掌握 Python、HTML 與 CSS，熱愛透過程式打造網頁與小工具。",
+  name: '陳宥輔',
+  englishName: 'Yufu Chen',
+  publicName: 'Tofu Chen',
+  domain: 'tofu1201.me',
+  email: 'tofu@tofu1201.tw',
+  github: 'https://github.com/tofu1201',
+  instagram: 'https://instagram.com/tofu1201_tw',
+  location: '台灣新竹縣',
 };
 
 export const IDENTITIES = [
   {
-    roman: "I",
-    title: "新竹縣兒少代表",
-    subtitle: "Public Advocacy & Youth Rights (115/08/10 上任)",
-    icon: "ShieldAlert",
-    description: "於 115 年 8 月 10 日正式上任新竹縣兒少代表，關注在地兒少權益與公共議題。",
-    bullets: [
-      "115 年 8 月 10 日正式上任新竹縣兒少代表",
-      "關注在地國中小與國高中生切身權益",
-      "參與兒少交流與公共議題討論"
-    ]
+    kind: 'proposals',
+    title: '新竹縣兒少代表',
+    description: '從 2026 年 8 月 10 日起，我在新竹縣擔任兒少代表，把同學們關心的事帶進會議。',
+    link: 'journey',
   },
   {
-    roman: "II",
-    title: "程式設計者",
-    subtitle: "Python, HTML & CSS",
-    icon: "Code2",
-    description: "學習與探索軟體開發，掌握 Python 腳本撰寫、HTML5 架構與 CSS3 視覺設計。",
-    bullets: [
-      "使用 HTML & CSS 設計個人品牌網站",
-      "撰寫 Python 自動化腳本與工具",
-      "關注 Web 視覺設計與無障礙網頁體驗"
-    ]
+    kind: 'projects',
+    title: '程式設計者',
+    description: '我用 Python 寫工具整理檔案，也用 HTML、CSS 做網站，讓更多人能輕鬆使用。',
+    link: 'projects',
   },
   {
-    roman: "III",
-    title: "116 會考學生",
-    subtitle: "Junior High School Student (116 CAP Exam)",
-    icon: "GraduationCap",
-    description: "目前為國中九年級學生，積極備戰 116 國中會考，保持自律學習與好勝心。",
-    bullets: [
-      "目標明確備戰 116 CAP 國中會考",
-      "培養自主學習與自律時間管理習慣",
-      "將邏輯思維運用於課業學習與程式探索中"
-    ]
-  }
-];
+    kind: 'blog',
+    title: '116 會考生',
+    description: '九年級的我正在準備國中會考。除了安排複習進度，我也為寫程式留點時間。',
+    link: 'blog',
+  },
+] as const;
+
+function meeting(id: string, date: string, number: number): Milestone {
+  const year = Number(date.slice(0, 4)) - 1911;
+  const title = `${year} 年第 ${number} 次例會`;
+  return {
+    id, date, title,
+    category: 'advocacy',
+    summary: `參與新竹縣第四屆兒童及少年諮詢代表 ${title}。`,
+    tags: ['兒少代表', '公共參與'],
+  };
+}
 
 export const MILESTONES: Milestone[] = [
   {
-    id: "m1",
-    roman: "I",
-    year: "2026",
-    month: "08",
-    title: "正式上任新竹縣兒少代表 (115/08/10)",
-    category: "advocacy",
-    categoryLabel: "兒少代表上任",
-    summary: "於 115 年 8 月 10 日正式就任新竹縣兒少代表，開啟公共參與新篇章。",
-    details: [
-      "115 年 8 月 10 日正式就任新竹縣兒少代表"
-    ],
-    tags: ["新竹縣兒少代表", "115/08/10上任", "兒少權益"]
+    id: 'm1',
+    date: '2026-08-10',
+    title: '正式上任新竹縣兒少代表',
+    category: 'advocacy',
+    summary: '開始參與新竹縣兒少公共事務，關注在地學生的權益。',
+    tags: ['新竹縣', '兒少權益'],
+  },
+  meeting('m2', '2026-09-18', 5),
+  {
+    id: 'm3',
+    date: '2026-09-20',
+    title: '桃園、新竹縣市兒少代表交流',
+    category: 'advocacy',
+    summary: '和來自桃園市、新竹縣及新竹市的兒少代表分享參與公共事務的經驗。',
+    tags: ['桃園市', '新竹縣', '新竹市'],
+  },
+  meeting('m4', '2026-11-20', 6),
+  meeting('m5', '2026-12-07', 7),
+  {
+    id: 'm7',
+    date: '2026-12-07',
+    title: '兒促會兒少代表會前討論會議（會前會）',
+    category: 'advocacy',
+    summary: '參與新竹縣兒童及少年福利促進委員會（兒促會）的兒少代表會前討論。',
+    tags: ['兒少代表', '兒促會', '會前會'],
   },
   {
-    id: "m2",
-    roman: "II",
-    year: "2026",
-    month: "09",
-    title: "參與第四屆兒童及少年諮詢代表 115 年第 5 次例會 (9/18)",
-    category: "advocacy",
-    categoryLabel: "兒少代表",
-    summary: "參與第四屆兒童及少年諮詢代表 115 年第 5 次例會，持續投入兒少公共事務與議題討論。",
-    details: [
-      "115 年 9 月 18 日參與第四屆兒童及少年諮詢代表 115 年第 5 次例會"
-    ],
-    tags: ["兒童及少年諮詢代表", "第5次例會", "兒少公共參與"]
+    id: 'm6',
+    date: '2026-12-18',
+    title: '列席新竹縣 115 年第 2 次兒童及少年福利促進委員會會議',
+    category: 'advocacy',
+    summary: '以新竹縣兒少代表身分列席兒童及少年福利促進委員會。',
+    tags: ['兒少代表', '兒少福利', '列席'],
   },
-  {
-    id: "m3",
-    roman: "III",
-    year: "2026",
-    month: "09",
-    title: "桃園市、新竹縣及新竹市跨縣市兒少代表交流 (9/20)",
-    category: "advocacy",
-    categoryLabel: "兒少代表",
-    summary: "參加桃園市、新竹縣及新竹市跨縣市兒少代表交流，與不同縣市代表分享經驗與想法。",
-    details: [
-      "115 年 9 月 20 日參加桃園市、新竹縣及新竹市跨縣市兒少代表交流"
-    ],
-    tags: ["跨縣市交流", "兒少代表", "桃園市", "新竹縣", "新竹市"]
-  },
-  {
-    id: "m4",
-    roman: "IV",
-    year: "2026",
-    month: "11",
-    title: "參與第四屆兒童及少年諮詢代表 115 年第 6 次例會 (11/20)",
-    category: "advocacy",
-    categoryLabel: "兒少代表",
-    summary: "參與第四屆兒童及少年諮詢代表 115 年第 6 次例會，延續兒少代表的公共參與歷程。",
-    details: [
-      "115 年 11 月 20 日參與第四屆兒童及少年諮詢代表 115 年第 6 次例會"
-    ],
-    tags: ["兒童及少年諮詢代表", "第6次例會", "兒少公共參與"]
-  }
 ];
 
-// 兒少提案與政府部門回覆資料庫（可隨時新增真正提案）
 export const PROPOSALS: ProposalItem[] = [];
-
 export const BLOG_POSTS: BlogPost[] = [];
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "p1",
-    roman: "I",
-    title: "tofu1201.me 個人品牌網站",
-    subtitle: "Physical Notebook & Sticky Note Portfolio Website",
-    category: "dev",
-    categoryLabel: "程式作品",
-    description: "運用 HTML, CSS 與現代前端技術打造的個人品牌網站。採用實體線圈手帳與 Post-it 便利貼視覺風格。",
-    tags: ["HTML", "CSS", "React", "TypeScript", "Tailwind CSS"],
-    highlights: [
-      "實體線圈手帳與莫蘭迪便利貼視覺語言",
-      "全站 SEO 最佳化與 JSON-LD 結構化資料",
-      "響應式手持裝置瀏覽體驗"
-    ],
-    demoUrl: "https://tofu1201.me",
-    githubUrl: "https://github.com/tofu1201/tofu1201.me"
+    id: 'p1',
+    title: 'tofu1201.me',
+    description: '用手繪豆腐動畫串起我的學習歷程、兒少提案與程式作品。',
+    tags: ['React', 'TypeScript', 'CSS'],
+    demoUrl: 'https://tofu1201.me',
+    githubUrl: 'https://github.com/tofu1201/tofu1201.me',
   },
   {
-    id: "p2",
-    roman: "II",
-    title: "Python 自動化腳本與小工具",
-    subtitle: "Python Utility Scripts",
-    category: "dev",
-    categoryLabel: "程式作品",
-    description: "利用 Python 撰寫的自主學習小工具集，包含自動化檔案整理與基礎資料處理腳本。",
-    tags: ["Python", "Scripting", "Automation"],
-    highlights: [
-      "運用 Python 處理日常檔案與資料",
-      "練習演算法邏輯與模組化寫作"
-    ]
-  }
+    id: 'p2',
+    title: 'Python 自動化小工具',
+    description: '用 Python 腳本整理檔案和處理資料。',
+    tags: ['Python', '自動化'],
+  },
 ];

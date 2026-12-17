@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { IdentitySection } from './components/IdentitySection';
@@ -8,60 +8,55 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { StaticBlog } from './components/StaticBlog';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import type { Page } from './pages';
 
-export const App: React.FC = () => {
-  const [activePage, setActivePage] = useState<string>('home');
+const views = {
+  home: Hero, identities: IdentitySection, journey: JourneyTimeline,
+  proposals: ProposalsSection, projects: ProjectsSection, blog: StaticBlog, contact: ContactSection,
+};
 
-  const renderActivePage = () => {
-    switch (activePage) {
-      case 'home':
-        return <Hero setActivePage={setActivePage} />;
-      case 'identities':
-        return <IdentitySection />;
-      case 'journey':
-        return <JourneyTimeline />;
-      case 'proposals':
-        return <ProposalsSection />;
-      case 'projects':
-        return <ProjectsSection />;
-      case 'blog':
-        return <StaticBlog />;
-      case 'contact':
-        return <ContactSection />;
-      default:
-        return <Hero setActivePage={setActivePage} />;
+function motionEnabled(reducedMotion: MediaQueryList) {
+  try {
+    const saved = localStorage.getItem('tofu-motion');
+    if (saved === 'off') return false;
+  } catch { /* Storage may be unavailable in private browsing. */ }
+  return !reducedMotion.matches;
+}
+
+export default function App({ page }: { page: Page }) {
+  const [moving, setMoving] = useState(false);
+  const main = useRef<HTMLElement>(null);
+  const View = views[page];
+
+  function toggleMotion(enabled: boolean) {
+    setMoving(enabled);
+    try {
+      localStorage.setItem('tofu-motion', enabled ? 'on' : 'off');
+    } catch { /* The setting still applies to this visit. */ }
+  }
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onPreference = () => setMoving(motionEnabled(reducedMotion));
+    onPreference();
+    reducedMotion.addEventListener('change', onPreference);
+    if (!location.hash && document.referrer.startsWith(location.origin + '/')) {
+      main.current?.focus({ preventScroll: true });
     }
-  };
+    return () => reducedMotion.removeEventListener('change', onPreference);
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#2C2824] text-[#23201D] font-body relative selection:bg-[#FEF08A] selection:text-[#23201D] flex flex-col justify-between overflow-x-hidden">
-      
-      {/* Sticky Bookmark Navigation Header */}
-      <Navbar activePage={activePage} setActivePage={setActivePage} />
-
-      {/* Main Physical Notebook Open Page Container */}
-      <main className="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 my-8 sm:my-12">
-        <div className="notebook-page-container relative min-h-[80vh] p-4 sm:p-8">
-          
-          {/* Left Binder Rings */}
-          <div className="spiral-binder hidden md:flex">
-            {Array.from({ length: 16 }).map((_, i) => (
-              <div key={i} className="binder-ring"></div>
-            ))}
-          </div>
-
-          {/* 3D Page Turn Animated Content */}
-          <div key={activePage} className="page-turn-animation">
-            {renderActivePage()}
-          </div>
-
-        </div>
+    <div className="site" data-motion={moving ? 'on' : 'off'}>
+      <a className="skip" href="#main" onClick={event => {
+        event.preventDefault();
+        main.current?.focus();
+      }}>跳到主要內容</a>
+      <Navbar page={page} moving={moving} onToggle={() => toggleMotion(!moving)} />
+      <main id="main" ref={main} tabIndex={-1} aria-labelledby="page-title">
+        <View key={page} />
       </main>
-
-      {/* Footer */}
       <Footer />
     </div>
   );
-};
-
-export default App;
+}

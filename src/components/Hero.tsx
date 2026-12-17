@@ -1,135 +1,72 @@
-import React from 'react';
-import { Shield, Code2, GraduationCap, ChevronRight, FileText, Bookmark } from 'lucide-react';
+import { ArrowRight, Github, Instagram } from 'lucide-react';
 import { PROFILE_INFO } from '../data/portfolioData';
+import { pages, paths } from '../pages';
+import { Landscape } from './Landscape';
+import { Flight } from './Flight';
+import { Sticker } from './Sticker';
 
-interface HeroProps {
-  setActivePage: (page: string) => void;
+const shortcuts = [
+  ['journey', '我的成長足跡'],
+  ['proposals', '提案與縣府回覆'],
+  ['projects', '我的開發作品集'],
+] as const;
+
+function Lettering() {
+  return (
+    <svg className="lettering" aria-hidden="true" viewBox="0 0 468 174" strokeLinecap="round" strokeLinejoin="round">
+      <defs>
+        <g id="tofu-letters" fillRule="evenodd">
+          <path d="M54 60 32 62C6 64 3 25 29 23l83-8c28-2 31 37 4 39l-21 2 8 74c2 29-40 33-43 4Z"/>
+          <path d="M163 52c71-10 83 95 14 103-74 9-84-95-14-103Zm5 33c-22 2-19 40 4 37 21-2 18-40-4-37Z"/>
+          <path d="M229 91c-22-1-21-34 0-34 0-33 20-48 49-46 25 2 24 34 3 34-10 0-14 4-14 13h10c21 0 20 32-1 33h-10l-1 44c-1 26-39 26-38-1Z"/>
+          <path d="M298 74c-2-25 36-29 38-3l3 36c1 18 24 15 23-3l-3-37c-2-25 36-28 38-3l5 61c1 19-24 29-35 14-19 21-62 16-66-24Z"/>
+          <path d="M416 92 411 42c-3-32 49-34 45-2l-9 56c-3 19-30 17-31-4Zm12 24c25 1 24 37-2 36-26-2-24-38 2-36Z"/>
+        </g>
+      </defs>
+      <use href="#tofu-letters" fill="white" stroke="white" strokeWidth="16" transform="translate(0 3)"/>
+      <use href="#tofu-letters" fill="currentColor" stroke="currentColor" strokeWidth="6" transform="translate(0 6)"/>
+      <use href="#tofu-letters" fill="var(--sun)" stroke="currentColor" strokeWidth="5.8"/>
+      <path stroke="#fff9c9" strokeWidth="6.5" fill="none" d="m31 35 31-3m72 51q5-11 17-15m95-27q4-13 18-16m46 48 1 15m61-23 1 10m50-23-1-10q-1-8 5-10"/>
+    </svg>
+  );
 }
 
-export const Hero: React.FC<HeroProps> = ({ setActivePage }) => {
+export function Hero() {
   return (
-    <section className="relative min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6">
-      
-      <div className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center w-full">
-        
-        {/* Real Tape Sticky Header Badge */}
-        <div className="real-tape inline-block px-6 py-2 bg-[#FEF08A] border border-[#23201D] text-[#23201D] text-xs sm:text-sm font-body font-black tracking-widest uppercase mb-8 shadow-sm -rotate-1">
-          📌 TOFU'S PERSONAL NOTEBOOK • TOFU1201.ME
-        </div>
-
-        {/* Grand Title: TOFU */}
-        <h1 className="font-heading text-6xl sm:text-8xl lg:text-9xl font-black tracking-widest text-[#23201D] mb-4 drop-shadow-sm">
-          TOFU
-        </h1>
-
-        {/* High-Contrast Authentic Sticky Note Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 my-6">
-          
-          {/* Sticky Note 1: 116會考生 */}
-          <button
-            onClick={() => setActivePage('identities')}
-            className="sticky-note px-5 py-3 bg-[#E0F2FE] border-2 border-[#23201D] text-[#23201D] font-body text-xs sm:text-sm font-black tracking-wider uppercase shadow-sticky hover:scale-105 transition-all flex items-center gap-2.5 -rotate-1"
-          >
-            <GraduationCap className="w-5 h-5 text-[#23201D] shrink-0" />
-            <span className="font-black text-[#23201D]">116會考生</span>
-          </button>
-
-          {/* Sticky Note 2: 新竹縣兒少代表 (115/08/10上任) */}
-          <button
-            onClick={() => setActivePage('proposals')}
-            className="sticky-note px-5 py-3 bg-[#FCE7F3] border-2 border-[#23201D] text-[#23201D] font-body text-xs sm:text-sm font-black tracking-wider uppercase shadow-sticky hover:scale-105 transition-all flex items-center gap-2.5 rotate-1"
-          >
-            <Shield className="w-5 h-5 text-[#23201D] shrink-0" />
-            <span className="font-black text-[#23201D]">新竹縣兒少代表 (115/08/10上任)</span>
-          </button>
-
-          {/* Sticky Note 3: 程式設計者 (Python, HTML, CSS) */}
-          <button
-            onClick={() => setActivePage('projects')}
-            className="sticky-note px-5 py-3 bg-[#D1FAE5] border-2 border-[#23201D] text-[#23201D] font-body text-xs sm:text-sm font-black tracking-wider uppercase shadow-sticky hover:scale-105 transition-all flex items-center gap-2.5 -rotate-1"
-          >
-            <Code2 className="w-5 h-5 text-[#23201D] shrink-0" />
-            <span className="font-black text-[#23201D]">程式設計者 (Python, HTML, CSS)</span>
-          </button>
-
-        </div>
-
-        {/* Tagline Paper Card */}
-        <div className="max-w-2xl bg-white border-2 border-[#23201D] p-6 sm:p-8 my-6 shadow-md rounded-sm text-center relative">
-          <p className="text-base sm:text-xl text-[#23201D] font-body font-black leading-relaxed italic">
-            「{PROFILE_INFO.tagline}」
-          </p>
-        </div>
-
-        {/* Navigation Page Options */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-8 w-full max-w-3xl">
-          
-          <button
-            onClick={() => setActivePage('journey')}
-            className="sticky-note p-6 text-left flex flex-col justify-between bg-[#FEF08A] border-2 border-[#23201D] -rotate-1 hover:rotate-0 group"
-          >
-            <div>
-              <div className="flex items-center justify-between mb-3 border-b-2 border-[#23201D]/20 pb-2">
-                <span className="text-xs font-body font-black tracking-widest uppercase text-[#23201D]">PAGE I</span>
-                <Bookmark className="w-4 h-4 text-[#23201D]" />
-              </div>
-              <h3 className="font-heading text-xl font-black text-[#23201D] mb-1">
-                個人歷程
-              </h3>
-              <p className="text-xs text-[#23201D]/80 font-body font-bold">115/08/10 上任正式紀錄</p>
-            </div>
-            <div className="mt-6 pt-3 border-t-2 border-[#23201D]/20 flex justify-end">
-              <span className="text-xs font-body font-black text-[#23201D] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                翻頁閱讀 <ChevronRight className="w-4 h-4 text-[#23201D]" />
+    <>
+      <section className="sky">
+        <Landscape />
+        <div className="wrap hero">
+          <div className="intro">
+            <h1 id="page-title">
+              <span className="greeting">嗨，我是
+                <svg aria-hidden="true" viewBox="0 0 55 54" fill="var(--sun)" stroke="currentColor" strokeWidth="3">
+                  <path d="M9 29Q7-1 17 3q10 2-2 26Zm13 4Q40 5 45 15q5 8-20 22Zm8 10q24-6 21 3-2 7-21 1Z"/>
+                </svg>
               </span>
+              <span className="sr-only">Tofu！</span>
+              <Lettering />
+              <span className="byline">{PROFILE_INFO.name} <span lang="en">{PROFILE_INFO.englishName}</span> <span lang="en">{PROFILE_INFO.publicName}</span></span>
+            </h1>
+            <p className="roles"><span>116 會考生</span><span>新竹縣兒少代表</span><span>程式設計者</span></p>
+            <div className="actions">
+              <a href={paths.identities} className="button">認識我 <ArrowRight aria-hidden="true" strokeWidth={2.8} /></a>
+              <a className="circle" href={PROFILE_INFO.github} aria-label="Tofu 的 GitHub"><Github aria-hidden="true" /></a>
+              <a className="circle" href={PROFILE_INFO.instagram} aria-label="Tofu 的 Instagram"><Instagram aria-hidden="true" /></a>
             </div>
-          </button>
-
-          <button
-            onClick={() => setActivePage('proposals')}
-            className="sticky-note p-6 text-left flex flex-col justify-between bg-[#FCE7F3] border-2 border-[#23201D] rotate-1 hover:rotate-0 group"
-          >
-            <div>
-              <div className="flex items-center justify-between mb-3 border-b-2 border-[#23201D]/20 pb-2">
-                <span className="text-xs font-body font-black tracking-widest uppercase text-[#23201D]">PAGE II</span>
-                <FileText className="w-4 h-4 text-[#23201D]" />
-              </div>
-              <h3 className="font-heading text-xl font-black text-[#23201D] mb-1">
-                兒少提案與回覆
-              </h3>
-              <p className="text-xs text-[#23201D]/80 font-body font-bold">提案內容與縣府處室回覆</p>
-            </div>
-            <div className="mt-6 pt-3 border-t-2 border-[#23201D]/20 flex justify-end">
-              <span className="text-xs font-body font-black text-[#23201D] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                翻頁閱讀 <ChevronRight className="w-4 h-4 text-[#23201D]" />
-              </span>
-            </div>
-          </button>
-
-          <button
-            onClick={() => setActivePage('projects')}
-            className="sticky-note p-6 text-left flex flex-col justify-between bg-[#D1FAE5] border-2 border-[#23201D] -rotate-1 hover:rotate-0 group"
-          >
-            <div>
-              <div className="flex items-center justify-between mb-3 border-b-2 border-[#23201D]/20 pb-2">
-                <span className="text-xs font-body font-black tracking-widest uppercase text-[#23201D]">PAGE III</span>
-                <Code2 className="w-4 h-4 text-[#23201D]" />
-              </div>
-              <h3 className="font-heading text-xl font-black text-[#23201D] mb-1">
-                程式作品
-              </h3>
-              <p className="text-xs text-[#23201D]/80 font-body font-bold">Python, HTML & CSS 作品集</p>
-            </div>
-            <div className="mt-6 pt-3 border-t-2 border-[#23201D]/20 flex justify-end">
-              <span className="text-xs font-body font-black text-[#23201D] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                翻頁閱讀 <ChevronRight className="w-4 h-4 text-[#23201D]" />
-              </span>
-            </div>
-          </button>
-
+          </div>
+          <Flight />
         </div>
-
-      </div>
-    </section>
+      </section>
+      <nav className="wrap shortcuts" aria-label="探索更多">
+        {shortcuts.map(([id, caption]) => (
+          <a key={id} className={`shortcut ${id}`} href={paths[id]}>
+            <Sticker kind={id} />
+            <span><strong>{pages[id]}</strong>{caption}</span>
+            <span className="circle"><ArrowRight aria-hidden="true" strokeWidth={2.8} /></span>
+          </a>
+        ))}
+      </nav>
+    </>
   );
-};
+}

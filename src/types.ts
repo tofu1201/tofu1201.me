@@ -2,29 +2,24 @@ export type CategoryFilter = 'all' | 'advocacy' | 'dev' | 'learning';
 
 export interface Milestone {
   id: string;
-  roman: string;
-  year: string;
-  month: string;
+  date: string;
   title: string;
-  category: 'advocacy' | 'dev' | 'learning';
-  categoryLabel: string;
+  category: Exclude<CategoryFilter, 'all'>;
   summary: string;
-  details: string[];
   tags: string[];
 }
 
 export interface ProposalItem {
   id: string;
-  roman: string;
   date: string;
   title: string;
   category: string;
   status: '研擬中' | '已提案' | '列管追蹤中' | '縣府研採';
-  proposalContent: string; // 提案內容
-  departmentResponse?: {   // 政府部門回覆
-    department: string;   // 回覆單位 (例：新竹縣政府教育處 / 社會處)
+  proposalContent: string;
+  departmentResponse?: {
+    department: string;
     responseDate?: string;
-    content: string;      // 研覆內容
+    content: string;
   };
   tags: string[];
 }
@@ -45,13 +40,12 @@ export interface BlogPost {
 export interface ProjectItem {
   id: string;
   title: string;
-  subtitle: string;
-  description: string;
-  category: 'advocacy' | 'dev';
-  categoryLabel: string;
+  description?: string;
   tags: string[];
   demoUrl?: string;
   githubUrl?: string;
-  highlights: string[];
-  roman: string;
+  archived?: boolean;
+  stars?: number;
+  forks?: number;
+  updated?: string;
 }
